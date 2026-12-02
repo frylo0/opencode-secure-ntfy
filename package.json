@@ -1,0 +1,61 @@
+{
+  "name": "opencode-secure-ntfy",
+  "version": "2.0.0",
+  "description": "Attention pushes to ntfy for OpenCode. Sends a push when a session finishes, fails, requests permission, or asks a question.",
+  "keywords": [
+    "notification",
+    "notify",
+    "ntfy",
+    "opencode",
+    "plugin",
+    "push"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/frylo0/opencode-secure-ntfy.git"
+  },
+  "type": "module",
+  "main": "./dist/server.js",
+  "exports": {
+    ".": {
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.js"
+    },
+    "./tui": {
+      "types": "./dist/tui.d.ts",
+      "import": "./dist/tui.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "check": "npm run typecheck && npm run lint && npm run test && npm run build",
+    "prepack": "npm run check"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": "^2.3.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@opencode/plugin": "^2.4.3",
+    "@types/node": "^24.0.0",
+    "eslint": "^10.15.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.73.0",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
